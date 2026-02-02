@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Transferencia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="row">
+            <div>
+                <div class="brand">BANK EN LINEA</div>
+                <div class="sub">Transferencia</div>
+            </div>
+            <a class="btn btn-ghost" href="/home">Volver</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card card-sm">
+            <h2 style="margin-top:0;">Enviar dinero</h2>
+            <p style="color:var(--muted); margin-top:6px;">
+                Podés elegir una cuenta favorita o escribir la cédula manualmente.
+            </p>
+
+            {% if error %}
+            <div class="alert" style="margin-top:12px;">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" class="form">
+
+                {% if favoritas and favoritas|length > 0 %}
+                <label>Elegir cuenta favorita</label>
+                <select id="favSelect" class="input">
+                    <option value="">— Seleccionar —</option>
+                    {% for f in favoritas %}
+                    <option value="{{ f.valor }}">{{ f.alias }} ({{ f.valor }})</option>
+                    {% endfor %}
+                </select>
+                {% endif %}
+
+                <input id="destinoInput" class="input" name="destino" placeholder="Cédula destino (ej: 202)" required>
+
+                <input class="input" name="monto" type="number" min="1" placeholder="Monto" required>
+
+                <button class="btn cta" type="submit">Transferir</button>
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+        const fav = document.getElementById("favSelect");
+        const destino = document.getElementById("destinoInput");
+
+        if (fav && destino) {
+            fav.addEventListener("change", () => {
+                if (fav.value) destino.value = fav.value;
+            });
+        }
+    </script>
+
+</body>
+
+</html>

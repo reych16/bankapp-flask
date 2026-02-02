@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Abrir cuenta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="row">
+            <div>
+                <div class="brand">BANK</div>
+                <div class="sub">Apertura de cuenta</div>
+            </div>
+            <a class="btn btn-ghost" href="/home">Volver</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card card-sm">
+            <h2 style="margin-top:0;">Abrir una cuenta nueva</h2>
+            <p style="color:var(--muted); margin-top:6px;">
+                Se creará una nueva cuenta para tu usuario.
+            </p>
+
+            <form method="post" class="form">
+                <button class="btn cta" type="submit">Crear cuenta</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tarjeta de crédito</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="row">
+            <div>
+                <div class="brand">BANK</div>
+                <div class="sub">Solicitud de tarjeta</div>
+            </div>
+            <a class="btn btn-ghost" href="/home">Volver</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card card-sm">
+            <h2 style="margin-top:0;">Tarjeta de crédito</h2>
+            <p style="color:var(--muted); margin-top:6px;">
+                Completá los datos para enviar la solicitud.
+            </p>
+
+            {% if error %}
+            <div class="alert" style="margin-top:12px;">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" class="form">
+                <input class="input" name="nombre" placeholder="Nombre en la tarjeta" required>
+                <input class="input" name="limite" type="number" min="1" placeholder="Límite solicitado" required>
+                <button class="btn cta" type="submit">Solicitar</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

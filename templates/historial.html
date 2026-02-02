@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Historial</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Barra superior roja -->
+    <div class="topbar">
+        <div class="row">
+            <div>
+                <div class="brand">BANK</div>
+                <div class="sub">Últimas transacciones</div>
+            </div>
+            <a class="btn btn-ghost" href="/home">Volver</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2 style="margin-top:0;">Historial</h2>
+            <p style="color:var(--muted); margin-top:4px;">
+                Movimientos recientes de tu cuenta
+            </p>
+
+            {% if transacciones|length == 0 %}
+            <p style="margin-top:16px; color:var(--muted);">
+                No hay transacciones registradas.
+            </p>
+            {% else %}
+            <div class="list">
+                {% for t in transacciones %}
+                <div class="item">
+                    <div class="left">
+                        <div class="title">
+                            {{ t.tipo }}
+                        </div>
+                        <div class="meta">
+                            {{ t.descripcion }}
+                        </div>
+                    </div>
+                    <div class="amt">
+                        ₡{{ t.monto }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+
+</html>

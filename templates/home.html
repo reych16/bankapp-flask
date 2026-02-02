@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Inicio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="row">
+            <div>
+                <div class="brand">BANK EN LINEA</div>
+                <div class="sub">Bienvenido, {{ usuario.nombre }}</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <a class="btn cta" href="/cambiar_password">Cambiar contraseña</a>
+                <a class="btn btn-ghost" href="/logout">Cerrar sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, msg in messages %}
+        <div class="alert" style="margin-bottom:12px; border-color:#bbf7d0; background:#f0fdf4; color:#166534;">
+            {{ msg }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <div class="grid2">
+
+            <!-- Columna izquierda: Acciones -->
+            <div class="card">
+                <div class="kpi">
+                    <h2>Menú principal</h2>
+                    <p>Acciones rápidas para tu cuenta</p>
+                </div>
+                <div class="actions">
+                    <a class="action" href="/transferir">
+                        Transferir
+                        <small>Enviar dinero</small>
+                    </a>
+                    <a class="action" href="/pagar">
+                        Pagar servicios
+                        <small>Agua, luz, internet</small>
+                    </a>
+                    <a class="action" href="/abrir_cuenta">
+                        Abrir cuenta
+                        <small>Nueva cuenta</small>
+                    </a>
+                    <a class="action" href="/sinpe">
+                        SINPE
+                        <small>Por teléfono</small>
+                    </a>
+                    <a class="action" href="/tarjeta_credito">
+                        Tarjeta crédito
+                        <small>Solicitud</small>
+                    </a>
+                    <a class="action" href="/mover">
+                        Mover entre mis cuentas
+                        <small>Cuenta principal ↔ otra cuenta</small>
+                    </a>
+                    <a class="action" href="/cuentas_favoritas">
+                        Cuentas Favoritas
+                        <small>Guardar destinos</small>
+                    </a>
+                    <a class="action" href="/historial">
+                        Historial
+                        <small>Movimientos</small>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Columna derecha: Cuentas -->
+            <div class="card">
+                <div class="kpi">
+                    <h2>Tus cuentas</h2>
+                    <p>Saldo disponible</p>
+                </div>
+
+                <div class="accounts">
+                    {% for c in usuario.cuentas %}
+                    <div class="account">
+                        <div>
+                            <div style="font-weight:900;">
+                                {% if loop.index0 == 0 %}
+                                Cuenta Principal
+                                {% else %}
+                                Cuenta {{ loop.index }}
+                                {% endif %}
+                            </div>
+
+                            {% if loop.index0 == 0 %}
+                            <div class="badge">Principal</div>
+                            {% else %}
+                            <div class="badge" style="background: rgba(17,24,39,.08); color: #111827;">
+                                Adicional
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div style="text-align:right;">
+                            <div class="badge">Activa</div>
+                            <div class="balance">₡{{ c.saldo }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Comprobante</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="row">
+            <div>
+                <div class="brand">BANK</div>
+                <div class="sub">Comprobante de operación</div>
+            </div>
+            <a class="btn btn-ghost" href="/home">Volver</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card card-sm">
+            <h2 style="margin-top:0;">{{ comp.tipo }}</h2>
+            <p style="color:var(--muted); margin-top:6px;">Operación exitosa</p>
+
+            <div class="list" style="margin-top:14px;">
+                <div class="item">
+                    <div class="left">
+                        <div class="title">Código</div>
+                        <div class="meta">{{ comp.codigo }}</div>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <div class="left">
+                        <div class="title">Fecha</div>
+                        <div class="meta">{{ comp.fecha }}</div>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <div class="left">
+                        <div class="title">Detalle</div>
+                        <div class="meta">{{ comp.detalle }}</div>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <div class="left">
+                        <div class="title">Monto</div>
+                        <div class="meta">₡{{ comp.monto }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+                <a class="btn cta" href="/home">Ir al inicio</a>
+                <a class="btn btn-ghost" href="/historial">Ver historial</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

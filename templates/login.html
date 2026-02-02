@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Banco</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="row">
+            <div>
+                <div class="brand">BANK EN LINEA</div>
+                <div class="sub">Acceso seguro a tu cuenta</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="center-wrap">
+        <div class="card card-sm">
+            <h2 style="margin:0;">Iniciar sesión</h2>
+            <p style="margin:6px 0 0; color:var(--muted);">Ingresá con tu cédula y contraseña</p>
+
+            {% if error %}
+            <div class="alert" style="margin-top:12px;">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" class="form">
+                <input class="input" name="cedula" placeholder="Cédula" required>
+                <input class="input" type="password" name="password" placeholder="Contraseña" required>
+                <button class="btn cta" type="submit">Ingresar</button>
+                <div style="margin-top:12px; text-align:center;">
+                    <a href="/olvidar_password" style="color:#2563eb;">¿Olvidaste tu contraseña?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

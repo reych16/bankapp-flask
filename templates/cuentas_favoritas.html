@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cuentas Favoritas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="row">
+            <div>
+                <div class="brand">BANK EN LINEA</div>
+                <div class="sub">Cuentas Favoritas</div>
+            </div>
+            <a class="btn btn-ghost" href="/home">Volver</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, msg in messages %}
+        <div class="alert" style="margin-bottom:12px; border-color:#bbf7d0; background:#f0fdf4; color:#166534;">
+            {{ msg }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <div class="grid2">
+
+            <div class="card">
+                <h2 style="margin-top:0;">Agregar cuenta favorita</h2>
+                <p style="color:var(--muted); margin-top:6px;">
+                    Guardá destinos frecuentes para transferencias o SINPE.
+                </p>
+
+                {% if error %}
+                <div class="alert" style="margin-top:12px;">{{ error }}</div>
+                {% endif %}
+
+                <form method="post" class="form">
+                    <label>Tipo</label>
+                    <select name="tipo" required>
+                        <option value="cedula">Cédula (Transferencia)</option>
+                        <option value="telefono">Teléfono (SINPE)</option>
+                    </select>
+
+                    <input class="input" name="valor" placeholder="Cédula o teléfono" required>
+                    <input class="input" name="alias" placeholder="Alias (Ej: Mamá, Carlos)" required>
+                    <button class="btn cta" type="submit">Guardar</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-top:0;">Mis cuentas favoritas</h2>
+
+                {% if lista|length == 0 %}
+                <p style="color:var(--muted);">No has agregado cuentas favoritas.</p>
+                {% else %}
+                <ul>
+                    {% for b in lista %}
+                    <li style="margin-bottom:10px;">
+                        <b>{{ b.alias }}</b> — {{ b.tipo }}: {{ b.valor }}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

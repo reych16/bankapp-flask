@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mover entre mis cuentas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="row">
+            <div>
+                <div class="brand">BANK</div>
+                <div class="sub">Movimiento interno</div>
+            </div>
+            <a class="btn btn-ghost" href="/home">Volver</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card card-sm">
+            <h2 style="margin-top:0;">Mover dinero entre mis cuentas</h2>
+            <p style="color:var(--muted); margin-top:6px;">
+                Trasladá saldo de tu cuenta principal a otra cuenta (o viceversa).
+            </p>
+
+            {% if error %}
+            <div class="alert" style="margin-top:12px;">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" class="form">
+                <label>Cuenta origen</label>
+                <select name="origen">
+                    {% for c in cuentas %}
+                    <option value="{{ loop.index0 }}">
+                        {% if loop.index0 == 0 %}Cuenta Principal{% else %}Cuenta {{ loop.index }}{% endif %} - {{
+                        c.numero }} (₡{{ c.saldo }})
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Cuenta destino</label>
+                <select name="destino">
+                    {% for c in cuentas %}
+                    <option value="{{ loop.index0 }}">
+                        {% if loop.index0 == 0 %}Cuenta Principal{% else %}Cuenta {{ loop.index }}{% endif %} - {{
+                        c.numero }} (₡{{ c.saldo }})
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <input class="input" name="monto" type="number" min="1" placeholder="Monto" required>
+                <button class="btn cta" type="submit">Mover</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>
